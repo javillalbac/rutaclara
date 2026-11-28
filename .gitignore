@@ -2,7 +2,7 @@
 target/
 node_modules/
 dist/
-datos/
+/servicio-autenticacion/datos/
 *.log
 # Secretos
 .env
