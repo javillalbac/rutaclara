@@ -31,4 +31,16 @@
       <plugin><groupId>org.springframework.boot</groupId><artifactId>spring-boot-maven-plugin</artifactId></plugin>
     </plugins>
   </build>
+  <profiles>
+    <!-- Empaqueta la web compilada dentro del JAR para desplegar todo junto -->
+    <profile>
+      <id>integrado</id>
+      <build>
+        <resources>
+          <resource><directory>src/main/resources</directory></resource>
+          <resource><directory>${project.basedir}/../web-react/dist</directory><targetPath>static</targetPath></resource>
+        </resources>
+      </build>
+    </profile>
+  </profiles>
 </project>

@@ -7,3 +7,4 @@ dist/
 # Secretos
 .env
 .env.*
+/integracion/salida/
