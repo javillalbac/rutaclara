@@ -1,0 +1,105 @@
+/* RutaClara - estilos del sistema de trazabilidad de entregas de ultima milla */
+:root {
+  --primario: #14532d;
+  --primario-claro: #1f7a45;
+  --acento: #f59e0b;
+  --fondo: #f4f7f5;
+  --superficie: #ffffff;
+  --texto: #1f2937;
+  --suave: #4b5563;
+  --borde: #d6ded9;
+  --peligro: #b91c1c;
+  --radio: 10px;
+  --sombra: 0 2px 8px rgba(15, 40, 25, .08);
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Segoe UI", Roboto, Arial, sans-serif; background: var(--fondo); color: var(--texto); line-height: 1.5; }
+a { color: var(--primario-claro); }
+img { max-width: 100%; }
+:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+.saltar { position: absolute; left: -999px; }
+.saltar:focus { left: 8px; top: 8px; background: #fff; padding: 8px; z-index: 10; }
+
+/* Encabezado y menu */
+.barra { background: var(--primario); color: #fff; display: flex; align-items: center; gap: 24px; padding: 10px 24px; flex-wrap: wrap; }
+.marca { font-weight: 700; font-size: 1.25rem; color: #fff; text-decoration: none; }
+.marca span { color: var(--acento); }
+.menu { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; flex: 1; flex-wrap: wrap; }
+.menu a { color: #e7f3ec; text-decoration: none; padding: 8px 12px; border-radius: 6px; display: block; }
+.menu a:hover, .menu a[aria-current="page"] { background: var(--primario-claro); color: #fff; }
+.usuario { font-size: .9rem; display: flex; gap: 10px; align-items: center; }
+.boton-menu { display: none; margin-left: auto; background: none; border: 1px solid #fff; color: #fff; border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+
+main { max-width: 1120px; margin: 0 auto; padding: 24px; }
+h1 { font-size: 1.6rem; margin: 0 0 4px; color: var(--primario); }
+h2 { font-size: 1.15rem; color: var(--primario); margin-top: 0; }
+.subtitulo { color: var(--suave); margin: 0 0 20px; }
+footer { text-align: center; color: var(--suave); font-size: .85rem; padding: 24px; }
+
+/* Tarjetas e indicadores */
+.rejilla { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin-bottom: 20px; }
+.tarjeta { background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio); padding: 18px; box-shadow: var(--sombra); margin-bottom: 16px; }
+.rejilla .tarjeta { margin-bottom: 0; }
+.indicador strong { display: block; font-size: 2rem; color: var(--primario); }
+.indicador span { color: var(--suave); }
+.dos-columnas { display: grid; gap: 16px; grid-template-columns: 2fr 1fr; align-items: start; }
+
+/* Tablas */
+.tabla-envoltura { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--borde); }
+th { background: #e8f1ec; color: var(--primario); }
+tbody tr:hover { background: #f7faf8; }
+
+/* Etiquetas de estado: color + texto */
+.estado { display: inline-block; padding: 2px 10px; border-radius: 99px; font-size: .82rem; font-weight: 600; white-space: nowrap; }
+.REGISTRADO { background: #e5e7eb; color: #374151; }
+.ASIGNADO { background: #dbeafe; color: #1e40af; }
+.EN_RUTA { background: #fef3c7; color: #92400e; }
+.NOVEDAD { background: #fee2e2; color: #991b1b; }
+.ENTREGADO { background: #dcfce7; color: #166534; }
+.DEVUELTO, .CANCELADO { background: #ede9fe; color: #5b21b6; }
+
+/* Formularios */
+form .campos { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+label { display: block; font-weight: 600; font-size: .9rem; margin-bottom: 4px; }
+input, select, textarea { width: 100%; padding: 10px; border: 1px solid #9ca3af; border-radius: 6px; font: inherit; background: #fff; }
+.ancho { grid-column: 1 / -1; }
+.casilla { display: flex; gap: 8px; align-items: center; font-weight: 400; }
+.casilla input { width: auto; }
+.boton { display: inline-block; background: var(--primario-claro); color: #fff; border: 0; border-radius: 6px; padding: 10px 16px; font: inherit; font-weight: 600; cursor: pointer; text-decoration: none; }
+.boton:hover { background: var(--primario); }
+.boton.secundario { background: #fff; color: var(--primario); border: 1px solid var(--primario); }
+.boton.peligro { background: var(--peligro); }
+.acciones { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+.filtros { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.filtros > div { flex: 1; min-width: 200px; }
+.mensaje { padding: 10px 14px; border-radius: 6px; margin: 12px 0; }
+.mensaje:empty { display: none; }
+.mensaje.ok { background: #dcfce7; color: #166534; }
+.mensaje.error { background: #fee2e2; color: #991b1b; }
+
+/* Linea de tiempo del pedido */
+.linea { list-style: none; padding: 0; margin: 0; border-left: 3px solid var(--borde); }
+.linea li { position: relative; padding: 0 0 16px 18px; }
+.linea li::before { content: ""; position: absolute; left: -8px; top: 6px; width: 13px; height: 13px; border-radius: 50%; background: var(--primario-claro); }
+.linea time { color: var(--suave); font-size: .85rem; display: block; }
+
+/* Ingreso */
+.ingreso { min-height: 100vh; display: grid; place-items: center; padding: 20px; background: linear-gradient(135deg, var(--primario), var(--primario-claro)); }
+.ingreso .tarjeta { width: min(420px, 100%); }
+.ingreso .marca { color: var(--primario); font-size: 1.8rem; }
+
+/* Entrega (vista del repartidor) */
+.entrega h2 { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+
+@media (max-width: 800px) {
+  .dos-columnas { grid-template-columns: 1fr; }
+  .boton-menu { display: inline-block; }
+  .menu, .usuario { display: none; width: 100%; flex-direction: column; }
+  .barra.abierta .menu, .barra.abierta .usuario { display: flex; }
+  main { padding: 16px; }
+}
+
+.acciones-fila { display: flex; gap: 8px; flex-wrap: wrap; }
+.filtros .boton { align-self: flex-end; }

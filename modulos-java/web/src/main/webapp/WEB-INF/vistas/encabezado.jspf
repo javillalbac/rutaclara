@@ -1,0 +1,5 @@
+<%@ page pageEncoding="UTF-8" %>
+<header class="barra">
+  <a class="marca" href="${pageContext.request.contextPath}/clientes">Ruta<span>Clara</span></a>
+  <nav aria-label="Principal"><ul class="menu"><li><a href="${pageContext.request.contextPath}/clientes" aria-current="page">Clientes</a></li></ul></nav>
+</header>
