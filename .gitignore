@@ -1,0 +1,9 @@
+# Salidas de compilacion y dependencias
+target/
+node_modules/
+dist/
+datos/
+*.log
+# Secretos
+.env
+.env.*
